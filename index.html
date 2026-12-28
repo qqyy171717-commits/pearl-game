@@ -50,14 +50,14 @@ let deck=[],step,score,locked
 function start(){
  const pool=rows.map((_,i)=>i)
  deck=[]
- while(deck.length<5)deck.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0])
+ while(deck.length<10)deck.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0])
  score=step=0;show()
 }
 function show(){
  locked=false
  let id=deck[step],[question,...choices]=rows[id].split('|'),labels=choices.length?'ABCD':'√×'
  if(!choices.length)choices=['正确','错误']
- main.innerHTML='<nav><span>第 '+(step+1)+' / 5 题</span><span>已答对 '+score+' 题</span></nav><aside>'+deck.map((_,i)=>'<i class="'+(i<=step?'lit':'')+'"></i>').join('')+'</aside><article><small>✦ '+(labels.length===4?'单选题':'判断题')+'</small><h3>'+question+'</h3>'+choices.map((v,i)=>'<button class="opt"><b>'+labels[i]+'</b>'+v+'</button>').join('')+'<output aria-live="polite"></output></article>'
+ main.innerHTML='<nav><span>第 '+(step+1)+' / 10 题</span><span>已答对 '+score+' 题</span></nav><aside>'+deck.map((_,i)=>'<i class="'+(i<=step?'lit':'')+'"></i>').join('')+'</aside><article><small>✦ '+(labels.length===4?'单选题':'判断题')+'</small><h3>'+question+'</h3>'+choices.map((v,i)=>'<button class="opt"><b>'+labels[i]+'</b>'+v+'</button>').join('')+'<output aria-live="polite"></output></article>'
  window.scrollTo(0,0)
  let opts=[...main.querySelectorAll('.opt')],right=labels.indexOf(key[id])
  opts.forEach((btn,i)=>btn.onclick=()=>{
@@ -69,15 +69,15 @@ function show(){
  btn.classList.add(ok?'good':'bad');opts[right].classList.add('good')
  main.querySelector('nav span:last-child').textContent='已答对 '+score+' 题'
  let out=main.querySelector('output')
- out.innerHTML='<div style="color:'+(ok?'#076449':'#b61c19')+'">'+(ok?'答对啦！':'答错啦！')+'</div>正确答案：'+key[id]+' '+choices[right]+(ok?'':'<p class="robot-tip">遇到不会的内容，记得问问AI机器人哦~</p>')+'<br><button class="go">'+(step===4?'查看结果':'下一题')+'</button>'
- out.querySelector('button').onclick=()=>++step===5?finish():show()
+ out.innerHTML='<div style="color:'+(ok?'#076449':'#b61c19')+'">'+(ok?'答对啦！':'答错啦！')+'</div>正确答案：'+key[id]+' '+choices[right]+(ok?'':'<p class="robot-tip">遇到不会的内容，记得问问AI机器人哦~</p>')+'<br><button class="go">'+(step===9?'查看结果':'下一题')+'</button>'
+ out.querySelector('button').onclick=()=>++step===10?finish():show()
  out.scrollIntoView({block:'nearest'})
  })
 }
 function finish(){
- let pass=score>=3
- main.innerHTML=brand+'<h1>'+(pass?'通关成功':'通关失败')+'</h1><strong>'+score+' / 5 <em>题答对</em></strong>'+art+'<p>'+(pass?'恭喜你，珍珠小达人！':'答对 3 题就能通关，再试一次吧！')+'</p><button class="go" onclick="start()">再答一次</button>'+foot
+ let pass=score>=6
+ main.innerHTML=brand+'<h1>'+(pass?'通关成功':'通关失败')+'</h1><strong>'+score+' / 10 <em>题答对</em></strong>'+art+'<p>'+(pass?'恭喜你，珍珠小达人！':'答对 6 题就能通关，再试一次吧！')+'</p><button class="go" onclick="start()">再答一次</button>'+foot
  window.scrollTo(0,0)
 }
-main.innerHTML=brand+'<h1>珠光启新岁·智造探未来</h1><h2>珍珠知识大闯关</h2>'+art+'<p>随机抽取 5 题 · 答对 3 题即可通关</p><button class="go" onclick="start()">开始答题</button>'+foot
+main.innerHTML=brand+'<h1>珠光启新岁·智造探未来</h1><h2>珍珠知识大闯关</h2>'+art+'<p>随机抽取 10 题 · 答对 6 题即可通关</p><button class="go" onclick="start()">开始答题</button>'+foot
 </script></html>
